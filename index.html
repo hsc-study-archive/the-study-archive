@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Study Archive | HSC Class 11 ও 12 নোট</title>
+<meta name="description" content="The Study Archive: Class 11 ও 12 এর Economics, Geography, ICT, Islamic History, Social Studies, Bangla ও English নোট।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@600;700&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3eee4;
+  --ink:#1c2420;
+  --moss:#2f4a3e;
+  --brass:#b7791f;
+  --line:#d8ccb4;
+  --male:#2f5d8a;
+  --female:#9a3f5a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Hind Siliguri",sans-serif;font-size:16px;line-height:1.6}
+h1,h2,h3,.serif{font-family:"Noto Serif Bengali",serif;font-weight:700;line-height:1.3}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+
+header{border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:12px;padding:14px 0}
+.brand{font-family:"Noto Serif Bengali",serif;font-weight:700;font-size:1.15rem;flex:1}
+.brand small{display:block;font-family:"Hind Siliguri",sans-serif;font-weight:400;font-size:.8rem;color:var(--moss)}
+.icon-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);font-size:1rem}
+#search{display:none;width:100%;margin:0 0 12px;padding:10px 14px;font:inherit;border:1px solid var(--line);border-radius:8px;background:#fffdf8}
+#search.open{display:block}
+
+.hero{padding:40px 0 28px}
+.hero h2{font-size:clamp(1.9rem,6.5vw,3.2rem);max-width:14ch}
+.hero h2 em{font-style:normal;color:var(--brass)}
+.hero p{margin-top:12px;color:var(--moss);max-width:40ch}
+
+.subjects{display:flex;flex-wrap:wrap;gap:8px;padding:0 0 8px}
+.subjects button{padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:#fffdf8;font-size:.92rem}
+.subjects button[aria-pressed="true"]{background:var(--moss);color:#fff;border-color:var(--moss)}
+
+.section-head{display:flex;justify-content:space-between;align-items:baseline;margin:26px 0 14px;padding-top:18px;border-top:1px solid var(--line)}
+.section-head h2{font-size:1.3rem}
+.section-head button{color:var(--moss);text-decoration:underline;text-underline-offset:3px}
+#notes{display:grid;grid-template-columns:1fr;gap:16px}
+.note{background:#fffdf8;border:1px solid var(--line);border-radius:4px;display:flex;flex-direction:column}
+.cover{padding:18px;min-height:130px;color:#fdf8ee;display:flex;flex-direction:column;justify-content:space-between}
+.cover .subj{font-family:"Noto Serif Bengali",serif;font-size:1.35rem;font-weight:700}
+.cover .cls{font-size:.8rem;opacity:.85;letter-spacing:0}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.note h3{font-size:1.02rem}
+.teacher{display:flex;align-items:center;gap:8px;font-size:.92rem}
+.badge{width:26px;height:26px;border-radius:50%;color:#fff;display:inline-grid;place-items:center;font-size:.95rem;font-weight:700;flex:none}
+.badge.m{background:var(--male)}
+.badge.f{background:var(--female)}
+.meta{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px dashed var(--line);font-size:.85rem;color:#4a5550}
+.dl{background:var(--ink);color:#fff;padding:7px 14px;border-radius:6px;font-size:.88rem}
+.dl:hover{background:var(--moss)}
+#empty{padding:30px 0;color:var(--moss)}
+
+.contact{margin:40px 0 0;background:var(--moss);color:#f7f1e3;border-radius:6px;padding:28px 22px}
+.contact h2{font-size:1.3rem}
+.contact p{margin:8px 0 18px;opacity:.9}
+.contact .row{display:flex;flex-wrap:wrap;gap:10px}
+.contact a{padding:11px 18px;border-radius:6px;text-decoration:none;font-weight:600;font-size:.95rem}
+.contact a.wa{background:#e9c46a;color:var(--ink)}
+.contact a.mail{border:1px solid #f7f1e3;color:#f7f1e3}
+footer{text-align:center;padding:24px 0;font-size:.85rem;color:var(--moss)}
+
+@media (min-width:640px){
+  #notes{grid-template-columns:repeat(2,1fr)}
+}
+@media (min-width:960px){
+  #notes{grid-template-columns:repeat(3,1fr)}
+  .hero{padding:64px 0 40px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="bar">
+      <div class="brand">The Study Archive<small>Class 11 ও 12</small></div>
+      <button class="icon-btn" id="sBtn" aria-label="নোট খুঁজুন">⌕</button>
+    </div>
+    <input id="search" type="search" placeholder="নোট, বিষয় বা শিক্ষকের নাম লেখো" aria-label="খুঁজুন">
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h2>তোমার পড়াশোনার অনলাইন <em>লাইব্রেরি</em></h2>
+    <p>বিষয় ধরে গুছিয়ে পড়ো, দরকারি নোট সহজে খুঁজে নাও।</p>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="subjects" id="subjects" role="group" aria-label="বিষয় বাছাই"></div>
+
+  <div class="section-head">
+    <h2>সব নোট</h2>
+    <button id="all">সব দেখাও</button>
+  </div>
+
+  <div id="notes"></div>
+  <p id="empty" hidden>কোনো নোট পাওয়া যায়নি। অন্য নাম দিয়ে খোঁজো।</p>
+
+  <section class="contact" id="contact">
+    <h2>কোনো প্রশ্ন বা প্রয়োজন আছে?</h2>
+    <p>নোট, সাজেশন বা অন্য যেকোনো বিষয়ে আমাকে যোগাযোগ করো।</p>
+    <div class="row">
+      <a class="wa" href="https://wa.me/8801571066945">WhatsApp-এ বার্তা পাঠাও</a>
+      <a class="mail" href="mailto:sadunrahman@gmail.com">Email করো</a>
+    </div>
+  </section>
+</main>
+
+<footer>© 2027 The Study Archive</footer>
+
+<script>
+/*
+  নোট যোগ বা বদলাতে শুধু এই তালিকা বদলাও।
+  s  = বিষয়
+  t  = নোটের শিরোনাম
+  n  = শিক্ষকের নাম
+  g  = "m" মানে স্যার (ছেলে), "f" মানে ম্যাডাম (মেয়ে)
+  size = ফাইলের সাইজ
+  link = Google Drive লিংক (এখন খালি, পরে বসাবে)
+*/
+const notes = [
+  {s:"English", t:"Grammar & Writing Notes", n:"Faruk Sir", g:"m", size:"3.7 MB", link:""},
+  {s:"English", t:"Grammar & Writing Notes", n:"Ashika Madam", g:"f", size:"3.7 MB", link:""},
+  {s:"English", t:"Grammar & Writing Notes", n:"Shikdar Sir", g:"m", size:"3.7 MB", link:""},
+
+  {s:"Islamic History", t:"Islamic History: Short Notes", n:"Abu Taher Sir", g:"m", size:"6.3 MB", link:""},
+  {s:"Islamic History", t:"Islamic History: Short Notes", n:"Mizanur Rahman Sir", g:"m", size:"6.3 MB", link:""},
+
+  {s:"Geography", t:"Geography: Board Preparation Notes", n:"Hena Madam", g:"f", size:"7.8 MB", link:""},
+
+  {s:"Economics", t:"Economics: Chapter-wise Notes", n:"Maksuda Madam", g:"f", size:"5.2 MB", link:""},
+
+  {s:"বাংলা", t:"বাংলা: Notes", n:"Bristi Madam", g:"f", size:"0 MB", link:""},
+  {s:"বাংলা", t:"বাংলা: Notes", n:"Tariqul Sir", g:"m", size:"0 MB", link:""},
+  {s:"বাংলা", t:"বাংলা: Notes", n:"Jahidul Islam Sir", g:"m", size:"0 MB", link:""},
+
+  {s:"Social Studies", t:"Social Studies: Important Topics", n:"Suity Madam", g:"f", size:"4.9 MB", link:""},
+  {s:"Social Studies", t:"Social Studies: Important Topics", n:"Saidur Rahman Sir", g:"m", size:"4.9 MB", link:""},
+
+  {s:"ICT", t:"ICT: Notes", n:"Sultan Sir", g:"m", size:"4.1 MB", link:""},
+  {s:"ICT", t:"ICT: Notes", n:"Robiul Sir", g:"m", size:"4.1 MB", link:""},
+  {s:"ICT", t:"ICT: Notes", n:"Imam Hossain Sohel Sir", g:"m", size:"4.1 MB", link:""}
+];
+
+const subjects = {
+  "Economics":       ["Economics",       "#2f4a3e"],
+  "Geography":       ["Geography",       "#4d6b4f"],
+  "ICT":             ["ICT",             "#23405c"],
+  "Islamic History": ["Islamic History", "#6b4a2b"],
+  "Social Studies":  ["Social Studies",  "#5c4a6b"],
+  "বাংলা":           ["বাংলা",           "#7a3b2e"],
+  "English":         ["English",         "#2b3d4f"]
+};
+
+const $ = id => document.getElementById(id);
+let picked = "";
+
+function render(){
+  const q = $("search").value.trim().toLowerCase();
+  const list = notes.filter(n =>
+    (!picked || n.s === picked) &&
+    (n.s + " " + n.t + " " + n.n).toLowerCase().includes(q)
+  );
+
+  $("notes").innerHTML = list.map(n => {
+    const [, color] = subjects[n.s];
+    const idx = notes.indexOf(n);
+    const badge = n.g === "m" ? "♂" : "♀";
+    const role = n.g === "m" ? "Sir" : "Madam";
+    return `
+    <article class="note">
+      <div class="cover" style="background:${color}">
+        <span class="subj">${n.s}</span>
+        <span class="cls">Class 11–12</span>
+      </div>
+      <div class="body">
+        <h3>${n.t}</h3>
+        <div class="teacher">
+          <span class="badge ${n.g}" title="${role}" aria-label="${role}">${badge}</span>
+          <span>${n.n}</span>
+        </div>
+        <div class="meta">
+          <span>PDF • ${n.size}</span>
+          <button class="dl" data-i="${idx}">Download</button>
+        </div>
+      </div>
+    </article>`;
+  }).join("");
+
+  $("empty").hidden = list.length > 0;
+  [...$("subjects").children].forEach(b =>
+    b.setAttribute("aria-pressed", b.dataset.s === picked ? "true" : "false")
+  );
+}
+
+$("subjects").innerHTML = Object.entries(subjects).map(([s, v]) =>
+  `<button data-s="${s}">${v[0]}</button>`
+).join("");
+
+$("subjects").onclick = e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  picked = picked === b.dataset.s ? "" : b.dataset.s;
+  render();
+};
+
+$("notes").onclick = e => {
+  const b = e.target.closest(".dl");
+  if (!b) return;
+  const link = notes[b.dataset.i].link;
+  if (link) window.open(link, "_blank");
+  else b.textContent = "শীঘ্রই আসছে";
+};
+
+$("all").onclick = () => { picked = ""; $("search").value = ""; render(); };
+$("sBtn").onclick = () => { $("search").classList.toggle("open"); $("search").focus(); };
+$("search").oninput = render;
+
+render();
+</script>
+</body>
+</html>
